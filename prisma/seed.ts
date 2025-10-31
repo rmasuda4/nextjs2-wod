@@ -1,4 +1,4 @@
-import { PrismaClient, Role, Condition } from '@prisma/client';
+import { PrismaClient, Role, Condition, Category } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
 
@@ -23,6 +23,7 @@ async function main() {
   });
   for (const data of config.defaultData) {
     const condition = data.condition as Condition || Condition.good;
+    const category = data.category as Category || Category.Other;
     console.log(`  Adding stuff: ${JSON.stringify(data)}`);
     // eslint-disable-next-line no-await-in-loop
     await prisma.stuff.upsert({
@@ -33,6 +34,7 @@ async function main() {
         quantity: data.quantity,
         owner: data.owner,
         condition,
+        category,
       },
     });
   }
